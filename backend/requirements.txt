@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+sqlalchemy
+google-auth
+requests
+python-dotenv

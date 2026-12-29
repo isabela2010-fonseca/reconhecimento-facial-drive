@@ -1,0 +1,17 @@
+# Front-end
+meu-login/node_modules/
+meu-login/dist/
+meu-login/.env
+meu-login/.env.local
+
+# Back-end
+backend/.env
+backend/__pycache__/
+backend/venv/
+backend/.venv/
+backend/*.db
+backend/*.sqlite3
+
+# Sistema / Editor
+.DS_Store
+.vscode/
