@@ -534,7 +534,7 @@ function App() {
                             rel="noreferrer"
                             className="evento-drive-link"
                           >
-                            Abrir pasta no Drive
+                            Abrir pasta no drive
                           </a>
                           <div className="evento-meta">
                             Link do convidado: <code>/?evento={ev.slug_link}</code>
