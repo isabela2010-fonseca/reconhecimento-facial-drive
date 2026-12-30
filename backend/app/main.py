@@ -37,7 +37,7 @@ app = FastAPI(title="Face React API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["https://reconhecimento-facial-drive-4qp2.onrender.com"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -177,6 +177,7 @@ def criar_evento(
     admin: Admin = Depends(obter_admin_atual),
     db: Session = Depends(get_db),
 ):
+    frontend_url = os.getenv("FRONTEND_URL", "https://reconhecimento-facial-drive-4qp2.onrender.com").rstrip("/")
     slug = gerar_slug(payload.titulo)
     novo_evento = Evento(
         slug_link=slug,
@@ -195,7 +196,7 @@ def criar_evento(
         "slug_link": novo_evento.slug_link,
         "drive_folder_url": novo_evento.drive_folder_url,
         "data_validade": novo_evento.data_validade.isoformat() if novo_evento.data_validade else None,
-        "link_convidado": f"http://localhost:5173/?evento={novo_evento.slug_link}",
+        "link_convidado": f"{frontend_url}/?evento={novo_evento.slug_link}",
     }
 
 
