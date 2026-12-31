@@ -110,8 +110,21 @@ def obter_admin_atual(
     email = info.get("email", "").lower()
 
     admin = db.query(Admin).filter(Admin.email == email).first()
+    admin = db.query(Admin).filter(Admin.email == email).first()
     if not admin:
-        raise HTTPException(status_code=403, detail="Acesso negado: e-mail não cadastrado como administrador.")
+        admin = Admin(
+            email=email,
+            nome=nome,
+            foto_url=foto,
+        )
+        db.add(admin)
+    else:
+        admin.nome = nome
+        if foto:
+            admin.foto_url = foto
+
+    db.commit()
+    db.refresh(admin)
     return admin
 
 
