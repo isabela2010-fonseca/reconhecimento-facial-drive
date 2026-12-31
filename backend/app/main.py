@@ -110,21 +110,11 @@ def obter_admin_atual(
     email = info.get("email", "").lower()
 
     admin = db.query(Admin).filter(Admin.email == email).first()
-    admin = db.query(Admin).filter(Admin.email == email).first()
     if not admin:
-        admin = Admin(
-            email=email,
-            nome=nome,
-            foto_url=foto,
+        raise HTTPException(
+            status_code=403,
+            detail="Acesso negado: e-mail não cadastrado como administrador.",
         )
-        db.add(admin)
-    else:
-        admin.nome = nome
-        if foto:
-            admin.foto_url = foto
-
-    db.commit()
-    db.refresh(admin)
     return admin
 
 
@@ -151,37 +141,19 @@ def login_admin_google(payload: GoogleLoginRequest, db: Session = Depends(get_db
 
     admin = db.query(Admin).filter(Admin.email == email).first()
     if not admin:
-        raise HTTPException(
-            status_code=403,
-            detail="Esta conta Google não tem permissão de administrador.",
+        admin = Admin(
+            email=email,
+            nome=nome,
+            foto_url=foto,
         )
+        db.add(admin)
+    else:
+        admin.nome = nome
+        if foto:
+            admin.foto_url = foto
 
-    admin.nome = nome
-    if foto:
-        admin.foto_url = foto
     db.commit()
     db.refresh(admin)
-
-    eventos = [
-        {
-            "id": ev.id,
-            "titulo": ev.titulo,
-            "slug_link": ev.slug_link,
-            "drive_folder_url": ev.drive_folder_url,
-            "data_validade": ev.data_validade.isoformat() if ev.data_validade else None,
-        }
-        for ev in admin.eventos
-    ]
-
-    return {
-        "admin": {
-            "id": admin.id,
-            "nome": admin.nome,
-            "email": admin.email,
-            "foto_url": admin.foto_url,
-        },
-        "eventos": eventos,
-    }
 
 
 @app.post("/eventos")
